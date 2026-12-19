@@ -15,3 +15,15 @@ export interface User {
 export function register(credentials: Credentials): Promise<User> {
   return apiFetch<User>('/auth/register', { method: 'POST', body: credentials })
 }
+
+export interface LoginResponse {
+  accessToken: string
+  /** Durée de vie du token, en secondes. */
+  expiresIn: number
+  user: User
+}
+
+/** US04 : se connecter et recevoir un token JWT. */
+export function login(credentials: Credentials): Promise<LoginResponse> {
+  return apiFetch<LoginResponse>('/auth/login', { method: 'POST', body: credentials })
+}
