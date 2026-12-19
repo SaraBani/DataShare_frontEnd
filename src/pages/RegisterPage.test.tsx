@@ -1,10 +1,9 @@
-import { render, screen } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import * as authApi from '../api/auth'
 import { ApiError } from '../api/client'
-import App from '../App'
+import { renderApp } from '../test/renderApp'
 
 const user = { id: 'u1', email: 'lisa@datashare.fr', createdAt: '2026-12-19T10:00:00Z' }
 
@@ -17,11 +16,7 @@ async function submitForm(confirmation = 'motdepasse123') {
 
 describe('Page d’inscription (US03)', () => {
   beforeEach(() => {
-    render(
-      <MemoryRouter initialEntries={['/register']}>
-        <App />
-      </MemoryRouter>,
-    )
+    renderApp('/register')
   })
 
   it('crée le compte puis propose de se connecter', async () => {

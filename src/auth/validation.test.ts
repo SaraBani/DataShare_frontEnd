@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateRegister } from './validation'
+import { validateLogin, validateRegister } from './validation'
 
 const valid = { email: 'lisa@datashare.fr', password: '12345678', confirmation: '12345678' }
 
@@ -28,5 +28,12 @@ describe('validateRegister', () => {
 
   it('refuse une confirmation différente', () => {
     expect(validateRegister({ ...valid, confirmation: 'autre' })).toHaveProperty('confirmation')
+  })
+})
+
+describe('validateLogin', () => {
+  it('demande seulement un email valide et un mot de passe', () => {
+    expect(validateLogin({ email: 'lisa@datashare.fr', password: 'court' })).toEqual({})
+    expect(Object.keys(validateLogin({ email: 'lisa', password: '' }))).toEqual(['email', 'password'])
   })
 })
