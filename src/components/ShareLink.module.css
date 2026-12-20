@@ -1,0 +1,31 @@
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.text {
+  margin: 0;
+  font-family: var(--font-footer);
+  line-height: 24px;
+}
+
+.link {
+  width: 100%;
+  padding: 8px 16px;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-sm);
+  background: rgba(164, 153, 147, 0.1);
+  font-family: var(--font-footer);
+  line-height: 24px;
+  color: var(--color-accent-strong);
+}
+
+.status {
+  min-height: 20px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-accent-strong);
+}
