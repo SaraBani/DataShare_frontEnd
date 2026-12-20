@@ -80,3 +80,42 @@ export function AlertTriangleIcon({ size }: IconProps) {
     </Svg>
   )
 }
+
+export function LogOutIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+      <polyline points="16 17 21 12 16 7" />
+      <line x1="21" y1="12" x2="9" y2="12" />
+    </Svg>
+  )
+}
+
+export function LockIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </Svg>
+  )
+}
+
+export function ArrowRightIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <line x1="5" y1="12" x2="19" y2="12" />
+      <polyline points="12 5 19 12 12 19" />
+    </Svg>
+  )
+}
+
+export function TrashIcon({ size }: IconProps) {
+  return (
+    <Svg size={size}>
+      <polyline points="3 6 5 6 21 6" />
+      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      <line x1="10" y1="11" x2="10" y2="17" />
+      <line x1="14" y1="11" x2="14" y2="17" />
+    </Svg>
+  )
+}

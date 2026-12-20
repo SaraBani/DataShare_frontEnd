@@ -1,8 +1,9 @@
 import { act, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as authApi from '../api/auth'
 import { ApiError } from '../api/client'
+import * as filesApi from '../api/files'
 import { readSession, saveSession } from '../auth/session'
 import { renderApp } from '../test/renderApp'
 
@@ -16,6 +17,9 @@ async function submitForm() {
 }
 
 describe('Connexion (US04)', () => {
+  beforeEach(() => {
+    vi.spyOn(filesApi, 'listFiles').mockResolvedValue([])
+  })
   afterEach(() => {
     vi.useRealTimers()
   })
@@ -29,7 +33,7 @@ describe('Connexion (US04)', () => {
 
     await submitForm()
 
-    expect(await screen.findByRole('heading', { name: 'Mon espace' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Mes fichiers' })).toBeInTheDocument()
     expect(login).toHaveBeenCalledWith({ email: user.email, password: 'motdepasse123' })
     expect(readSession()).toMatchObject({ token: 'jwt', user })
   })
@@ -62,7 +66,7 @@ describe('Connexion (US04)', () => {
   it('garde la session après un rechargement, jusqu’à la déconnexion', async () => {
     saveSession({ token: 'jwt', user, expiresAt: Date.now() + HOUR })
     renderApp('/mon-espace')
-    expect(screen.getByText(/lisa@datashare\.fr/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Mes fichiers' })).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('button', { name: 'Déconnexion' }))
 
@@ -81,7 +85,7 @@ describe('Connexion (US04)', () => {
     vi.useFakeTimers()
     saveSession({ token: 'jwt', user, expiresAt: Date.now() + HOUR })
     renderApp('/mon-espace')
-    expect(screen.getByRole('heading', { name: 'Mon espace' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Mes fichiers' })).toBeInTheDocument()
 
     act(() => vi.advanceTimersByTime(HOUR))
 

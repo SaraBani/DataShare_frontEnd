@@ -1,0 +1,83 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Sélecteur « Tous / Actifs / Expirés ». */
+.filters {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid rgba(215, 99, 11, 0.2);
+  border-radius: 24px;
+  background: rgba(255, 193, 145, 0.16);
+}
+
+.filter {
+  padding: 8px 16px;
+  border: none;
+  background: none;
+  line-height: 16px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.filter[aria-pressed='true'] {
+  background: #c2453a;
+  color: #fff;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  margin: 0;
+}
+
+.empty a {
+  color: var(--color-accent-strong);
+}
+
+.activeTag {
+  padding: 8px 16px;
+  border: 1px solid var(--color-accent-border);
+  border-radius: 24px;
+  background: var(--color-accent-bg);
+  line-height: 16px;
+  color: var(--color-accent-strong);
+  cursor: pointer;
+}
+
+.success {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid #b5d6b9;
+  border-radius: var(--radius-sm);
+  background: #e8f5ea;
+  color: #1f5e2a;
+}
+
+/* Aucun message : ne prend pas de place. */
+.success:empty {
+  display: none;
+}

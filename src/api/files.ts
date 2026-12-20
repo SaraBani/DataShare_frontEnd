@@ -1,4 +1,4 @@
-import { ApiError, networkError, parseError } from './client'
+import { ApiError, apiFetch, networkError, parseError } from './client'
 
 export interface SharedFile {
   id: string
@@ -52,4 +52,21 @@ export function uploadFile(
     xhr.onerror = () => reject(networkError())
     xhr.send(form)
   })
+}
+
+export type StatusFilter = SharedFile['status'] | 'all'
+
+/** US05 : voir ses fichiers, du plus récent au plus ancien. */
+export function listFiles(
+  filters: { status: StatusFilter; tag?: string },
+  token: string,
+): Promise<SharedFile[]> {
+  const query = new URLSearchParams({ status: filters.status })
+  if (filters.tag) query.set('tag', filters.tag)
+  return apiFetch<SharedFile[]>(`/files?${query}`, { token })
+}
+
+/** US06 : supprimer un de ses fichiers. Son lien ne marche plus. */
+export function deleteFile(id: string, token: string): Promise<void> {
+  return apiFetch<void>(`/files/${encodeURIComponent(id)}`, { method: 'DELETE', token })
 }
