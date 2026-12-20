@@ -4,6 +4,8 @@ dist/
 
 # Rapports de tests
 coverage/
+cypress/downloads/
+cypress/screenshots/
 
 # Variables d'environnement (secrets)
 .env
