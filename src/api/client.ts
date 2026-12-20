@@ -53,20 +53,26 @@ export async function apiFetch<T>(
       body: body === undefined ? undefined : JSON.stringify(body),
     })
   } catch {
-    throw new ApiError(0, {
-      code: 'NETWORK_ERROR',
-      message: 'Impossible de joindre le serveur. Réessaie dans un instant.',
-    })
+    throw networkError()
   }
 
-  if (!response.ok) throw new ApiError(response.status, await readError(response))
+  if (!response.ok) throw new ApiError(response.status, parseError(await response.text()))
   // 204 : réussite sans contenu, par exemple après une suppression.
   return (response.status === 204 ? undefined : await response.json()) as T
 }
 
-async function readError(response: Response): Promise<ErrorBody> {
+/** L'erreur à utiliser quand le serveur ne répond pas. */
+export function networkError(): ApiError {
+  return new ApiError(0, {
+    code: 'NETWORK_ERROR',
+    message: 'Impossible de joindre le serveur. Réessaie dans un instant.',
+  })
+}
+
+/** Lit le corps d'une réponse en erreur. */
+export function parseError(text: string): ErrorBody {
   try {
-    const body = (await response.json()) as Partial<ErrorBody> | null
+    const body = JSON.parse(text) as Partial<ErrorBody> | null
     if (body?.code && body.message) {
       return { code: body.code, message: body.message, details: body.details }
     }
