@@ -15,7 +15,7 @@ Interface web de DataShare : on envoie un fichier, on obtient un lien à partage
 
 ## Lancer le projet
 
-Prérequis : Node.js 22.12 ou plus récent, et l'API DataShare (.NET) lancée sur http://localhost:5000.
+Prérequis : Node.js 22.12 ou plus récent, et l'API DataShare (.NET) lancée sur http://localhost:5000. L'API est dans le dépôt [DataShare_backEnd](https://github.com/SaraBani/DataShare_backEnd) : son README explique comment l'installer.
 
 ```bash
 npm install
